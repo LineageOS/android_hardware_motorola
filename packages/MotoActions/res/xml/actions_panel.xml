@@ -39,6 +39,21 @@
             android:summary="@string/lift_to_silence_summary"
             android:icon="@drawable/ic_settings_pick" />
 
+        <SwitchPreferenceCompat
+            android:key="gesture_open_to_answer"
+            android:defaultValue="true"
+            android:title="@string/open_to_answer_title"
+            android:summary="@string/open_to_answer_summary"
+            android:icon="@drawable/ic_settings_open_to_answer" />
+
+        <SwitchPreferenceCompat
+            android:key="gesture_close_to_end"
+            android:defaultValue="true"
+            android:title="@string/flip_close_action_title"
+            android:summaryOn="@string/flip_close_action_disconnect_summary"
+            android:summaryOff="@string/flip_close_action_continue_summary"
+            android:icon="@drawable/ic_settings_close_to_end" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>
