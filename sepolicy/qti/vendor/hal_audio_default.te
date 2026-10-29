@@ -1,2 +1,12 @@
 hal_client_domain(hal_audio_default, hal_health);
 allow hal_audio_default fwk_sensor_hwservice:hwservice_manager find;
+
+r_dir_file(hal_audio_default, vendor_sysfs_input)
+rw_dir_file(hal_audio_default, sysfs_adspd)
+
+binder_call(hal_audio_default, hal_audio_default)
+
+set_prop(hal_audio_default, vendor_aov_prop)
+
+allow hal_audio_default input_device:dir r_dir_perms;
+allow hal_audio_default input_device:chr_file { r_file_perms ioctl };
