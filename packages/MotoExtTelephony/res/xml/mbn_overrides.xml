@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+
+<!--
+    Allowlist of SIMs whose modem carrier config (MBN) is overridden by MbnOverrideService.
+    Empty by default. Device overlays add entries, see README.md.
+
+      mcc, mnc  Operator code of the SIM (getSimOperator()). mnc is optional; without it the
+                entry matches the whole MCC. Write mnc as the SIM reports it, with leading zeros.
+      slot      Optional, 0 or 1. The entry only applies to that SIM slot. An entry with a slot
+                wins over an entry without one.
+      name      Name of a config that already exists in the modem, as reported by the modem
+                (see README.md for how to list them), e.g. DU_ARE_VOLTE.
+
+    Only add entries that have been tested with a real SIM.
+
+    Example:
+        <override mcc="432" mnc="35" name="DU_ARE_VOLTE"/>
+-->
+<mbn-overrides/>
