@@ -18,6 +18,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa7b96b_19698dcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 33800
+      },
+      "writtenOn": "2026-11-30T18:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49464b4_8e6d70e0",
+      "revId": "9aa4dfe8111ce1ccbdbf4023becb63bb617920f5",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad76b3a5_2c041224",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-26T21:39:32Z",
       "side": 1,
       "message": "This should be a separate change",
+      "revId": "9aa4dfe8111ce1ccbdbf4023becb63bb617920f5",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea01269_931877d3",
+        "filename": "sepolicy/qti/vendor/hal_camera_default.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 33800
+      },
+      "writtenOn": "2026-11-30T18:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad76b3a5_2c041224",
       "revId": "9aa4dfe8111ce1ccbdbf4023becb63bb617920f5",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
