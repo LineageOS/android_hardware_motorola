@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f002f504_fda02379",
+        "filename": "sepolicy/qti/vendor/service_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2026-11-30T20:50:26Z",
+      "side": 1,
+      "message": "Wrong spacing",
+      "range": {
+        "startLine": 10,
+        "startChar": 78,
+        "endLine": 10,
+        "endChar": 84
+      },
+      "revId": "1275af5bb69b52c5d97549b0d9b08cb046329811",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
