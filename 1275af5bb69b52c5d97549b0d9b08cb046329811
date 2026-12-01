@@ -22,6 +22,30 @@
       },
       "revId": "1275af5bb69b52c5d97549b0d9b08cb046329811",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcd3b3f_98a01d64",
+        "filename": "sepolicy/qti/vendor/service_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 33800
+      },
+      "writtenOn": "2026-12-01T00:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f002f504_fda02379",
+      "range": {
+        "startLine": 10,
+        "startChar": 78,
+        "endLine": 10,
+        "endChar": 84
+      },
+      "revId": "1275af5bb69b52c5d97549b0d9b08cb046329811",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
