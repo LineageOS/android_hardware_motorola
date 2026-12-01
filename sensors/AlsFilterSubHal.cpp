@@ -138,13 +138,13 @@ class MotoAlsSubHal : public ISensorsSubHal {
     bool load() {
         void* lib = dlopen("sensors.ssc.so", RTLD_NOW | RTLD_LOCAL);
         if (!lib) {
-            ALOGE("dlopen sensors.ssc.so failed: %s", dlerror());
+            LOG(ERROR) << "dlopen sensors.ssc.so failed: " << dlerror();
             return false;
         }
         using GetFn = ISensorsSubHal* (*)(uint32_t*);
         auto fn = reinterpret_cast<GetFn>(dlsym(lib, "sensorsHalGetSubHal"));
         if (!fn) {
-            ALOGE("sensorsHalGetSubHal not found in sensors.ssc.so");
+            LOG(ERROR) << "sensorsHalGetSubHal not found in sensors.ssc.so";
             return false;
         }
         uint32_t version = 0;

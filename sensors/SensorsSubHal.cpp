@@ -6,9 +6,9 @@
 
 #include "SensorsSubHal.h"
 
+#include <android-base/logging.h>
 #include <android/hardware/sensors/2.1/types.h>
 #include <cutils/properties.h>
-#include <log/log.h>
 
 using ::android::hardware::sensors::V2_1::implementation::ISensorsSubHal;
 using ::android::hardware::sensors::V2_1::subhal::implementation::SensorsSubHal;
@@ -107,7 +107,7 @@ Return<void> SensorsSubHal::configDirectReport(int32_t /* sensorHandle */,
 
 Return<void> SensorsSubHal::debug(const hidl_handle& fd, const hidl_vec<hidl_string>& args) {
     if (fd.getNativeHandle() == nullptr || fd->numFds < 1) {
-        ALOGE("%s: missing fd for writing", __FUNCTION__);
+        LOG(ERROR) << __FUNCTION__ << ": missing fd for writing";
         return Void();
     }
 
