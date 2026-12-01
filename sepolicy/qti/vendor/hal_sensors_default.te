@@ -14,4 +14,5 @@ vndbinder_use(hal_sensors_default)
 add_service(hal_sensors_default, hal_sensorext_service)
 
 allow hal_sensors_default vendor_hal_display_config_hwservice:hwservice_manager find;
+allow hal_sensors_default vendor_hal_vnddisplayconfig_service:service_manager find;
 allow hal_sensors_default vendor_qdisplay_service:service_manager find;
