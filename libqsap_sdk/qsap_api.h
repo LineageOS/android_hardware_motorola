@@ -7,9 +7,6 @@
 #ifndef _QSAP_API_H_
 #define _QSAP_API_H_
 
-#define LOG_TAG "QCSDK"
-#include <log/log.h>
-
 typedef unsigned char u8;
 typedef char s8;
 typedef unsigned short int u16;
@@ -208,13 +205,28 @@ typedef enum esap_str {
 enum { DISABLE = 0, ENABLE = 1 };
 
 struct Command {
-    s8* name;
-    s8* default_value;
+    const s8* name;
+    const s8* default_value;
 };
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern struct Command qsap_str[eSTR_LAST];
+extern const char* pconffile;
 
 /** Function declartion */
 s32 is_softap_enabled(void);
-s8* qsap_get_config_value(s8* pfile, struct Command* pcmd, s8* pbuf, u32* plen);
+s32 wifi_qsap_set_tx_power(s32 tx_power);
+int qsap_get_operating_channel(s32* pchan);
 int qsap_get_mode(s32* pmode);
+s8* qsap_get_config_value(const s8* pfile, struct Command* pcmd, s8* pbuf, u32* plen);
+s16 wifi_qsap_reset_to_default(const s8* pcfgfile, const s8* pdefault);
+void check_for_configuration_files(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

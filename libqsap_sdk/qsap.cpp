@@ -4,15 +4,17 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <string.h>
+#define LOG_TAG "QCSDK"
 
+#include <string.h>
+#include <unistd.h>
+
+#include <android-base/logging.h>
 #include <linux/wireless.h>
 #include <sys/ioctl.h>
 #include <sys/socket.h>
 
 #include "qsap_api.h"
-
-extern struct Command qsap_str[];
 
 s32 is_softap_enabled(void) {
     s32 mode = 0;
@@ -20,16 +22,16 @@ s32 is_softap_enabled(void) {
 
     ret = qsap_get_mode(&mode);
     if (eSUCCESS != ret) {
-        ALOGD("Failed to get the mode of operation\n");
+        LOG(DEBUG) << "Failed to get the mode of operation";
         return eERR_UNKNOWN;
     }
 
     if (mode == IW_MODE_MASTER) {
-        ALOGD("HOSTAPD Enabled\n");
+        LOG(DEBUG) << "HOSTAPD Enabled";
         return ENABLE;
     }
 
-    ALOGD("HOSTAPD Disabled\n");
+    LOG(DEBUG) << "HOSTAPD Disabled";
 
     return DISABLE;
 }
@@ -45,7 +47,7 @@ s32 wifi_qsap_set_tx_power(s32 tx_power) {
 
     if (NULL == (iface = qsap_get_config_value(CONFIG_FILE, &qsap_str[STR_INTERFACE], interface,
                                                (u32*)&len))) {
-        ALOGE("%s :interface error \n", __func__);
+        LOG(ERROR) << __func__ << ": interface error";
         return ret;
     }
 
@@ -53,7 +55,7 @@ s32 wifi_qsap_set_tx_power(s32 tx_power) {
     sock = socket(AF_INET, SOCK_DGRAM, 0);
 
     if (sock < 0) {
-        ALOGE("%s :socket error \n", __func__);
+        PLOG(ERROR) << __func__ << ": socket error";
         return eERR_SET_TX_POWER;
     }
 
@@ -66,10 +68,10 @@ s32 wifi_qsap_set_tx_power(s32 tx_power) {
     close(sock);
 
     if (ret) {
-        ALOGE("%s :IOCTL set tx power failed: %d\n", __func__, ret);
+        PLOG(ERROR) << __func__ << ": IOCTL set tx power failed";
         ret = eERR_SET_TX_POWER;
     } else {
-        ALOGD("%s :IOCTL set tx power issued\n", __func__);
+        LOG(DEBUG) << __func__ << ": IOCTL set tx power issued";
         ret = eSUCCESS;
     }
 
