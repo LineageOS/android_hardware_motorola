@@ -4,16 +4,22 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#define LOG_TAG "QCSDK"
+
+#include <android-base/logging.h>
 #include <errno.h>
 #include <linux/wireless.h>
 #include <net/if.h>
 #include <netlink/genl/ctrl.h>
 #include <netlink/genl/genl.h>
 #include <netlink/msg.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
+#include <sys/ioctl.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <unistd.h>
 #include "nl80211_copy.h"
 
 #include "qsap_api.h"
@@ -143,7 +149,7 @@ struct Command qsap_str[eSTR_LAST] = {
 };
 
 /** configuration file path */
-char* pconffile = CONFIG_FILE;
+const char* pconffile = CONFIG_FILE;
 
 /**
  *    Get the channel being used in the soft AP.
@@ -162,7 +168,7 @@ int qsap_get_operating_channel(s32* pchan) {
 
     if (NULL ==
         (pif = qsap_get_config_value(pconffile, &qsap_str[STR_INTERFACE], interface, &len))) {
-        ALOGE("%s :interface error \n", __func__);
+        LOG(ERROR) << __func__ << ": interface error";
         goto error;
     }
 
@@ -170,7 +176,7 @@ int qsap_get_operating_channel(s32* pchan) {
 
     sock = socket(AF_INET, SOCK_DGRAM, 0);
     if (sock < 0) {
-        ALOGE("%s :socket error \n", __func__);
+        PLOG(ERROR) << __func__ << ": socket error";
         goto error;
     }
 
@@ -183,27 +189,27 @@ int qsap_get_operating_channel(s32* pchan) {
 
     ret = ioctl(sock, QCSAP_IOCTL_GET_CHANNEL, &wrq);
     if (ret < 0) {
-        ALOGE("%s: ioctl failure \n", __func__);
+        PLOG(ERROR) << __func__ << ": ioctl failure";
         close(sock);
         goto error;
     }
 
-    ALOGE("Recv len :%d \n", wrq.u.data.length);
+    LOG(ERROR) << "Recv len: " << wrq.u.data.length;
     *pchan = *(int*)(&wrq.u.name[0]);
-    ALOGE("Operating channel :%d \n", *pchan);
+    LOG(ERROR) << "Operating channel: " << *pchan;
     close(sock);
     return eSUCCESS;
 
 error:
     *pchan = 0;
-    ALOGE("%s: Failed to read channel \n", __func__);
+    LOG(ERROR) << __func__ << ": Failed to read channel";
     return eERR_CHAN_READ;
 }
 
 static int iftypeCallback(struct nl_msg* msg, void* arg) {
     struct nlmsghdr* ret_hdr = nlmsg_hdr(msg);
     struct nlattr* tb_msg[NL80211_ATTR_MAX + 1];
-    int* type = arg;
+    int* type = static_cast<int*>(arg);
 
     struct genlmsghdr* gnlh = (struct genlmsghdr*)nlmsg_data(ret_hdr);
 
@@ -231,7 +237,7 @@ int qsap_get_mode(s32* pmode) {
     // get interface name
     if (NULL ==
         (pif = qsap_get_config_value(pconffile, &qsap_str[STR_INTERFACE], interface, &len))) {
-        ALOGD("%s :interface error \n", __func__);
+        LOG(DEBUG) << __func__ << ": interface error";
         goto nla_put_failure;
     }
 
@@ -242,13 +248,13 @@ int qsap_get_mode(s32* pmode) {
 
     // return if socket allocation fails
     if (sk == NULL) {
-        ALOGE("socket allocation failure");
+        LOG(ERROR) << "socket allocation failure";
         return ret;
     }
 
     // connect to generic netlink
     if (genl_connect(sk)) {
-        ALOGE("Netlink socket Connection failure");
+        LOG(ERROR) << "Netlink socket Connection failure";
         ret = eERR_UNKNOWN;
         goto nla_put_failure;
     }
@@ -264,7 +270,7 @@ int qsap_get_mode(s32* pmode) {
 
     // return if message allocation fails
     if (msg == NULL) {
-        ALOGE("message allocation failure");
+        LOG(ERROR) << "message allocation failure";
         goto nla_put_failure;
     }
 
@@ -277,7 +283,7 @@ int qsap_get_mode(s32* pmode) {
     // Send the message
     ret = nl_send_auto_complete(sk, msg);
     if (ret < 0) {
-        ALOGE("nl_send_auto_complete failure");
+        LOG(ERROR) << "nl_send_auto_complete failure";
         ret = eERR_UNKNOWN;
         goto nla_put_failure;
     }
@@ -285,7 +291,7 @@ int qsap_get_mode(s32* pmode) {
     // block for message to return
     nl_recvmsgs_default(sk);
     *pmode = if_type;
-    ALOGI("%s: (%s) NL80211 Get Mode = %d \n", __func__, pif, (int)*pmode);
+    LOG(INFO) << __func__ << ": (" << pif << ") NL80211 Get Mode = " << *pmode;
     ret = eSUCCESS;
 
 nla_put_failure:
@@ -317,7 +323,7 @@ static int qsap_scnprintf(char* str, size_t size, const char* format, ...) {
  * @param ignore_comment [IN] if set, read the commented value also
  * @return void
  */
-static s32 qsap_read_cfg(s8* pfile, struct Command* pcmd, s8* presp, u32* plen, s8* var,
+static s32 qsap_read_cfg(const s8* pfile, struct Command* pcmd, s8* presp, u32* plen, s8* var,
                          s32 ignore_comment) {
     FILE* fcfg;
     s8 buf[MAX_CONF_LINE_LEN];
@@ -328,7 +334,7 @@ static s32 qsap_read_cfg(s8* pfile, struct Command* pcmd, s8* presp, u32* plen, 
     fcfg = fopen(pfile, "r");
 
     if (NULL == fcfg) {
-        ALOGE("%s : unable to open file \n", __func__);
+        PLOG(ERROR) << __func__ << ": unable to open file";
         *plen = qsap_scnprintf(presp, *plen, "%s", ERR_RES_UNAVAILABLE);
         return eERR_FILE_OPEN;
     }
@@ -386,7 +392,7 @@ static s32 qsap_read_cfg(s8* pfile, struct Command* pcmd, s8* presp, u32* plen, 
     return eERR_CONFIG_PARAM_MISSING;
 }
 
-s8* qsap_get_config_value(s8* pfile, struct Command* pcmd, s8* pbuf, u32* plen) {
+s8* qsap_get_config_value(const s8* pfile, struct Command* pcmd, s8* pbuf, u32* plen) {
     s8* ptr = NULL;
 
     if (eSUCCESS == qsap_read_cfg(pfile, pcmd, pbuf, (u32*)plen, NULL, GET_ENABLED_ONLY)) {
@@ -394,14 +400,14 @@ s8* qsap_get_config_value(s8* pfile, struct Command* pcmd, s8* pbuf, u32* plen) 
         if (NULL != ptr) {
             ptr++;
         } else {
-            ALOGE("Invalid entry, %s\n", pcmd->name);
+            LOG(ERROR) << "Invalid entry, " << pcmd->name;
         }
     }
 
     return ptr;
 }
 
-s16 wifi_qsap_reset_to_default(s8* pcfgfile, s8* pdefault) {
+s16 wifi_qsap_reset_to_default(const s8* pcfgfile, const s8* pdefault) {
     FILE *fcfg, *ftmp;
     char buf[MAX_CONF_LINE_LEN];
     int status = eSUCCESS;
@@ -409,7 +415,7 @@ s16 wifi_qsap_reset_to_default(s8* pcfgfile, s8* pdefault) {
     fcfg = fopen(pdefault, "r");
 
     if (NULL == fcfg) {
-        ALOGE("%s : unable to open file \n", __func__);
+        PLOG(ERROR) << __func__ << ": unable to open file";
         return eERR_FILE_OPEN;
     }
 
@@ -417,7 +423,7 @@ s16 wifi_qsap_reset_to_default(s8* pcfgfile, s8* pdefault) {
 
     ftmp = fopen(buf, "w+");
     if (NULL == ftmp) {
-        ALOGE("%s : unable to open file \n", __func__);
+        PLOG(ERROR) << __func__ << ": unable to open file";
         fclose(fcfg);
         return eERR_FILE_OPEN;
     }
@@ -452,7 +458,7 @@ static int check_for_config_file_size(FILE* fp) {
 
 void check_for_configuration_files(void) {
     FILE* fp;
-    char* pfile;
+    const char* pfile;
 
     /* Check if configuration files are present, if not create the default files */
 
@@ -481,7 +487,7 @@ void check_for_configuration_files(void) {
     /* Provide read and write permissions to the owner */
     pfile = ACCEPT_LIST_FILE;
     if (chmod(pfile, 0660) < 0) {
-        ALOGE("Error changing permissions of %s to 0660: %s", pfile, strerror(errno));
+        PLOG(ERROR) << "Error changing permissions of " << pfile << " to 0660";
     }
     /* If deny MAC list file does not exist, copy the default file */
     if (NULL == (fp = fopen(DENY_LIST_FILE, "r"))) {
@@ -497,7 +503,7 @@ void check_for_configuration_files(void) {
     /* Provide read and write permissions to the owner */
     pfile = DENY_LIST_FILE;
     if (chmod(pfile, 0660) < 0) {
-        ALOGE("Error changing permissions of %s to 0660: %s", pfile, strerror(errno));
+        PLOG(ERROR) << "Error changing permissions of " << pfile << " to 0660";
     }
     return;
 }
