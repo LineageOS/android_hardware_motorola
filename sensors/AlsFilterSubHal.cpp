@@ -12,6 +12,7 @@
 #include <V2_0/SubHal.h>
 #include <android-base/logging.h>
 #include <android/hardware/sensors/1.0/types.h>
+#include <log/log.h>
 
 #include <dlfcn.h>
 #include <fcntl.h>
