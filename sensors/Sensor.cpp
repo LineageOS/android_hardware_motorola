@@ -6,8 +6,8 @@
 
 #include "Sensor.h"
 
+#include <android-base/logging.h>
 #include <hardware/sensors.h>
-#include <log/log.h>
 #include <utils/SystemClock.h>
 
 #include <cmath>
@@ -21,14 +21,14 @@ static bool readBool(int fd, bool seek) {
     if (seek) {
         rc = lseek(fd, 0, SEEK_SET);
         if (rc) {
-            ALOGE("failed to seek: %d", rc);
+            PLOG(ERROR) << "failed to seek";
             return false;
         }
     }
 
     rc = read(fd, &c, sizeof(c));
     if (rc != 1) {
-        ALOGE("failed to read bool: %d", rc);
+        LOG(ERROR) << "failed to read bool: " << rc;
         return false;
     }
 
@@ -222,7 +222,7 @@ SysfsPollingOneShotSensor::SysfsPollingOneShotSensor(
 
     mEnableStream.open(enablePath);
     if (!mEnableStream) {
-        ALOGE("failed to open enable path %s", enablePath.c_str());
+        LOG(ERROR) << "failed to open enable path " << enablePath;
         return;
     }
 
@@ -232,13 +232,13 @@ SysfsPollingOneShotSensor::SysfsPollingOneShotSensor(
     if (rc < 0) {
         mWaitPipeFd[0] = -1;
         mWaitPipeFd[1] = -1;
-        ALOGE("failed to open wait pipe: %d", rc);
+        PLOG(ERROR) << "failed to open wait pipe";
         return;
     }
 
     mPollFd = open(pollPath.c_str(), O_RDONLY);
     if (mPollFd < 0) {
-        ALOGE("failed to open poll path %s: %d", pollPath.c_str(), mPollFd);
+        PLOG(ERROR) << "failed to open poll path " << pollPath;
         return;
     }
 
@@ -315,7 +315,7 @@ void SysfsPollingOneShotSensor::run() {
             runLock.lock();
 
             if (rc < 0) {
-                ALOGE("failed to poll: %d", rc);
+                PLOG(ERROR) << "failed to poll";
                 mStopThread = true;
                 continue;
             }
