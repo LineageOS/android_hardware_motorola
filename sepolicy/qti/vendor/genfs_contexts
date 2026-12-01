@@ -5,6 +5,7 @@ genfscon sysfs /devices/virtual/capsense    u:object_r:vendor_sysfs_capsense:s0
 # Display
 genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/dpms       u:object_r:vendor_sysfs_graphics:s0
 genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelDC    u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelName  u:object_r:vendor_sysfs_graphics:s0
 
 # Extcon
 genfscon sysfs /devices/platform/soc/soc:mmi,discrete-charging/extcon    u:object_r:sysfs_extcon:s0
@@ -102,6 +103,7 @@ genfscon sysfs /devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.1         
 genfscon sysfs /devices/platform/soc/4a88000.i2c/i2c-2/2-0038/touchscreen                                         u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/4a88000.spi/spi_master/spi0/spi0.0/touchscreen                               u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/880000.spi/spi_master/spi0/spi0.0/touchscreen                                u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi8/spi8.0/touchscreen    u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/984000.i2c/i2c-1/1-004b/touchscreen                                          u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/984000.spi/spi_master/spi0/spi0.0/touchscreen                                u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/990000.i2c/i2c-0/0-005d/touchscreen                                          u:object_r:vendor_sysfs_touchpanel:s0
