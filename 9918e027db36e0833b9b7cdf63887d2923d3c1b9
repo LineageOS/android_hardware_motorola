@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44c3357_3ea62f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35006
+      },
+      "writtenOn": "2026-12-04T23:07:45Z",
+      "side": 1,
+      "message": "missing strings\n```\nhardware/motorola/packages/MotoActions/res/xml/actions_panel.xml:42: error: resource string/open_to_answer_summary (aka org.lineageos.settings.device:string/open_to_answer_summary) not found.\nhardware/motorola/packages/MotoActions/res/xml/actions_panel.xml:42: error: resource string/open_to_answer_title (aka org.lineageos.settings.device:string/open_to_answer_title) not found.\nhardware/motorola/packages/MotoActions/res/xml/actions_panel.xml:49: error: resource string/flip_close_action_continue_summary (aka org.lineageos.settings.device:string/flip_close_action_continue_summary) not found.\nhardware/motorola/packages/MotoActions/res/xml/actions_panel.xml:49: error: resource string/flip_close_action_disconnect_summary (aka org.lineageos.settings.device:string/flip_close_action_disconnect_summary) not found.\nhardware/motorola/packages/MotoActions/res/xml/actions_panel.xml:49: error: resource string/flip_close_action_title (aka org.lineageos.settings.device:string/flip_close_action_title) not found.\nerror: failed linking file resources.\n```",
+      "revId": "9918e027db36e0833b9b7cdf63887d2923d3c1b9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
