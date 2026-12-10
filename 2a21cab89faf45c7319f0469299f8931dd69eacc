@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9579a456_7e9189cc",
+        "filename": "sepolicy/qti/vendor/genfs_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2026-12-10T17:45:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in the iio section below?",
+      "revId": "2a21cab89faf45c7319f0469299f8931dd69eacc",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
