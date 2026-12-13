@@ -106,6 +106,7 @@ genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qco
 # Touchscreen
 genfscon sysfs /class/touchscreen                                                                                 u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/4a80000.i2c/i2c-0/0-0038/touchscreen                                         u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/4a80000.i2c/i2c-0/0-005d/touchscreen                                         u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.0                                           u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.1                                           u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/4a88000.i2c/i2c-2/2-0038/touchscreen                                         u:object_r:vendor_sysfs_touchpanel:s0
