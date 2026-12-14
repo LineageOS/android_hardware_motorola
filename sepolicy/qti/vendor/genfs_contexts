@@ -117,6 +117,8 @@ genfscon sysfs /devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.0         
 genfscon sysfs /devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.1                                           u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/4a88000.i2c/i2c-2/2-0038/touchscreen                                         u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/4a88000.spi/spi_master/spi0/spi0.0/touchscreen                               u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/4a88000.spi/spi_master/spi0/spi0.1/touchscreen                               u:object_r:vendor_sysfs_touchpanel:s0
+genfscon sysfs /devices/platform/soc/4a88000.spi/spi_master/spi0/spi0.2/touchscreen                               u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/880000.spi/spi_master/spi0/spi0.0/touchscreen                                u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_2_geni_se/880000.spi/spi_master/spi8/spi8.0/touchscreen    u:object_r:vendor_sysfs_touchpanel:s0
 genfscon sysfs /devices/platform/soc/984000.i2c/i2c-1/1-004b/touchscreen                                          u:object_r:vendor_sysfs_touchpanel:s0
@@ -185,6 +187,7 @@ genfscon sysfs /devices/platform/soc/4a88000.i2c/i2c-0/0-0066/power_supply/bq259
 genfscon sysfs /devices/platform/soc/4a88000.i2c/i2c-1/1-0064/power_supply/bms/wakeup                                                                                           u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/4a88000.i2c/i2c-2/2-0038/wakeup                                                                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/4a88000.spi/spi_master/spi0/spi0.0/wakeup                                                                                                  u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4a88000.spi/spi_master/spi0/spi0.1/wakeup                                                                                                  u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/4c84000.i2c/i2c-0/0-0008/wakeup                                                                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/4c84000.i2c/i2c-0/0-0028/wakeup                                                                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/4c84000.i2c/i2c-1/1-0008/wakeup                                                                                                            u:object_r:sysfs_wakeup:s0
