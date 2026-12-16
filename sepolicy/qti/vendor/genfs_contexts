@@ -59,6 +59,9 @@ genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qco
 genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,battery_charger/wls_input_current_limit                              u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /module/qpnp_adaptive_charge/parameters/charging_enabled                                                                                u:object_r:vendor_sysfs_battery_supply:s0
 
+# Hwmon
+genfscon sysfs /devices/virtual/hwmon/hwmon0                                                            u:object_r:vendor_sysfs_hwmon:s0
+
 # IIO
 genfscon sysfs /bus/iio                                                                                                                  u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/platform/soc/1c40000.qcom,spmi/spmi-0/spmi0-00/1c40000.qcom,spmi:qcom,pm6125@0:vadc@3100/iio:device              u:object_r:vendor_sysfs_sensors:s0
