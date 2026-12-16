@@ -16,6 +16,24 @@
       "message": "Just replace this whole section with rw_dir_file(vendor_mmi_laser, vendor_sysfs_input)",
       "revId": "c25d000cf5e353e132a0c99f81286f50f2dd6eda",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6269a815_d001b781",
+        "filename": "sepolicy/qti/vendor/vendor_mmi_laser.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 32674
+      },
+      "writtenOn": "2026-12-16T04:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65283c77_bf218474",
+      "revId": "c25d000cf5e353e132a0c99f81286f50f2dd6eda",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
