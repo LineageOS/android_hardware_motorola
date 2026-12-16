@@ -16,6 +16,24 @@
       "message": "non-arcsoft face unlock aidl isn\u0027t fully ready yet, it\u0027s still buggy, should we just separate it into a different aidl?",
       "revId": "1c12b0a357f17a1cadef9d46b14319b6bc5826b9",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d7deb8_e6116537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22176
+      },
+      "writtenOn": "2026-12-16T22:22:13Z",
+      "side": 1,
+      "message": "If you\u0027d like, I can separate it into its own AIDL, or we can wait until everything is ready for all devices. The ArcSoft implementation is already working perfectly",
+      "parentUuid": "9a8f26fd_00ed4d30",
+      "revId": "1c12b0a357f17a1cadef9d46b14319b6bc5826b9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
