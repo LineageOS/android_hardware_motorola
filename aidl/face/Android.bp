@@ -1,0 +1,36 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// AIDL front-end for the vendor's HIDL face@1.0 engine, see hidl/README.md.
+cc_binary {
+    name: "android.hardware.biometrics.face-service.motorola",
+    init_rc: ["hidl/android.hardware.biometrics.face-service.motorola.rc"],
+    vintf_fragments: ["hidl/android.hardware.biometrics.face-service.motorola.xml"],
+    vendor: true,
+    relative_install_path: "hw",
+    cpp_std: "gnu++20",
+    // The generated face AIDL headers include <android/native_window_aidl.h>,
+    // which the LLNDK libnativewindow does not export to a vendor module.
+    header_libs: ["libnativewindow_headers"],
+    srcs: [
+        "hidl/Face.cpp",
+        "hidl/HidlFace.cpp",
+        "hidl/Session.cpp",
+        "hidl/service.cpp",
+    ],
+    shared_libs: [
+        "android.hardware.biometrics.common-V4-ndk",
+        "android.hardware.biometrics.face-V4-ndk",
+        "android.hardware.biometrics.face@1.0",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.keymaster-V4-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libhidlbase",
+        "liblog",
+        "libnativewindow",
+        "libutils",
+    ],
+}

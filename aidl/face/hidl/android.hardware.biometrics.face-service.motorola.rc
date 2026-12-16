@@ -1,0 +1,5 @@
+service vendor.face-hal-motorola /vendor/bin/hw/android.hardware.biometrics.face-service.motorola
+    class hal
+    user system
+    group system
+    oneshot

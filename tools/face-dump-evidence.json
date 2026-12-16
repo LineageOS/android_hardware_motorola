@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-11-29T00:03:50Z",
+  "source": "https://dumps.tadiphone.dev/dumps/motorola",
+  "devices": {
+    "berlin": {
+      "branch": "user-13-T1RGS33.135-109-9-26-9b56cc-release-keys",
+      "models": [
+        "motorola edge 20"
+      ],
+      "aidl": null
+    },
+    "berlna": {
+      "branch": "user-13-T1RMS33.1-110-17-3-1a713-release-keys",
+      "models": [
+        "motorola edge (2021)"
+      ],
+      "aidl": null
+    },
+    "dubai": {
+      "branch": "user-14-U1RD34.80-40-f0ea3-release-keys",
+      "models": [
+        "motorola edge 30"
+      ],
+      "aidl": null
+    },
+    "hiphi": {
+      "branch": "user-13-T1SHS33.35-23-20-2-d71e3-release-keys",
+      "models": [
+        "motorola edge 30 pro"
+      ],
+      "aidl": null
+    },
+    "rtwo": {
+      "branch": "user-16-TTR33HV-W1-ST34-020cda-release-keys",
+      "models": [
+        "motorola edge 40 pro"
+      ],
+      "aidl": null
+    },
+    "tundra": {
+      "branch": "user-14-U1SJ34.2-92-10-2ae79-release-keys",
+      "models": [
+        "motorola edge 30 fusion"
+      ],
+      "aidl": null
+    },
+    "vantage": {
+      "branch": "user-17-WWV36HV-16-ST1.1-4548c-release-keys",
+      "models": [
+        "motorola signature"
+      ],
+      "aidl": 4
+    },
+    "xpeng": {
+      "branch": "user-12-S1RX32.50-13-ffb1b-release-keys",
+      "models": [
+        "moto g200 5G"
+      ],
+      "aidl": null
+    }
+  },
+  "face_services": {
+    "berlin": [
+      "android.hardware.biometrics.face@1.0-service.faceauth"
+    ],
+    "berlna": [
+      "android.hardware.biometrics.face@1.0-service.faceauth"
+    ],
+    "dubai": [
+      "android.hardware.biometrics.face@1.0-service.faceauth"
+    ],
+    "tundra": [
+      "android.hardware.biometrics.face@1.0-service.faceauth"
+    ],
+    "vantage": [
+      "android.hardware.biometrics.face-service.face-isv"
+    ]
+  },
+  "face_libraries": {
+    "berlin": [
+      "libFace3DTA.so",
+      "libFace3D_hlos.so",
+      "libface3d_dev.so"
+    ],
+    "berlna": [
+      "libFace3DTA.so",
+      "libFace3D_hlos.so",
+      "libface3d_dev.so"
+    ],
+    "dubai": [
+      "libFace3DTA.so",
+      "libFace3D_hlos.so",
+      "libface3d_dev.so"
+    ],
+    "hiphi": [
+      "libFace3DTA.so",
+      "libFace3D_hlos.so",
+      "libface3d_dev.so"
+    ],
+    "rtwo": [
+      "libFace3DTA.so",
+      "libFace3D_hlos.so",
+      "libface3d_dev.so"
+    ],
+    "tundra": [
+      "libFace3DTA.so",
+      "libFace3D_hlos.so",
+      "libface3d_dev.so"
+    ],
+    "vantage": [
+      "libFaceUnlock.so"
+    ],
+    "xpeng": [
+      "libFace3DTA.so",
+      "libFace3D_hlos.so",
+      "libface3d_dev.so"
+    ]
+  }
+}
