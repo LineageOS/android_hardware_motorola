@@ -1,0 +1,17 @@
+# Vendor face engine (HIDL 1.0 shim). QTI labels the unsuffixed
+# ...face@1.0-service name in qva/vendor/{lahaina,taro,...}/file_contexts, which
+# does not match Motorola's ...-service.faceauth binary, so without this entry
+# the engine stays vendor_file, init has no domain transition for it and its
+# hwservice is never registered.
+#
+# vendor_biometricsface_exec is QTI's type and only exists on the
+# TARGET_BOARD_PLATFORM values whose qva policy defines it (lahaina, taro,
+# kalama, ...). holi - the sm6375/sm4350/sm4375 family - has no such type, so
+# this directory is added by ../SEPolicy.mk only where the type exists; an
+# unconditional label would fail checkfc there. holi gets the equivalent
+# hal_face_engine label from ../vendor-face-engine-holi instead.
+#
+# The type name is misleading: the engine is not Face3D. It links no Face3D
+# library, and the whole sm6375 family ships no Face3D library or model at all
+# while running this same shim.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.face@1\.0-service\.faceauth    u:object_r:vendor_biometricsface_exec:s0

@@ -1,0 +1,5 @@
+# Vendor face engine (HIDL 1.0 shim) on platforms without QTI's
+# vendor_biometricsface domain, i.e. holi. This directory is added by
+# ../SEPolicy.mk only there; the sibling ../vendor-face-engine covers the SoCs
+# whose qva policy defines the type.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.face@1\.0-service\.faceauth    u:object_r:hal_face_engine_exec:s0

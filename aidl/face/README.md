@@ -6,8 +6,9 @@ FaceID SDK Motorola ships (`libarcsoft_faceid.so` + `libmpbase.so`) directly. It
 replaces `MotoFaceUnlockArcSoft.apk`, `libarcsoft-lib.so` (the vendor JNI bridge)
 and the Binder bridge in front of them.
 
-Status: working on rtwo (Moto X40): the front camera opens, real 640x480 frames reach
-ArcSoft, enrollment (with the live preview), authentication and removal succeed. Templates are not wrapped with a KeyMint key (a
+Status: working on rtwo (Moto X40) with SELinux enforcing: the front camera opens, real
+640x480 frames reach ArcSoft, enrollment (with the live preview), authentication and removal
+succeed, and no avc denial is left. Templates are not wrapped with a KeyMint key (a
 deliberate decision, see "Security model").
 
 ## Selecting the implementation (Soong config)
@@ -222,6 +223,57 @@ deprecated and not used). A device with one front camera must report
 * Size: the renderer asks for a 480x480 buffer and the compositor scales it. Overlaying
   `face_preview_width/height` to 480 in the device tree makes the two agree.
 * Not handled: a device rotated away from its natural orientation during enrollment.
+
+## SELinux
+
+The policy is in `hardware/motorola/sepolicy/qti/`, not here, because the domain is shared by
+every device using that directory:
+
+* `vendor/hal_face_motorola.te`: the domain and what both implementations need.
+* `vendor-face-arcsoft/hal_face_motorola_arcsoft.te`: only what the ArcSoft implementation adds.
+  `SEPolicy.mk` adds it after `vendor/` when the device sets
+  `MOTOROLA_FACE_HAS_ARCSOFT_FACE_UNLOCK := true` in its BoardConfig, before including
+  `SEPolicy.mk`. The same variable should feed the Soong switch, so there is one source of truth
+  (`soong_config_set_bool` does not define the make variable itself):
+  ```
+  MOTOROLA_FACE_HAS_ARCSOFT_FACE_UNLOCK := true
+  $(call soong_config_set_bool,MOTOROLA_FACE,HAS_ARCSOFT_FACE_UNLOCK,$(MOTOROLA_FACE_HAS_ARCSOFT_FACE_UNLOCK))
+  ```
+  The directory has to come after `vendor/`: a `typeattribute` on a type declared in a later file
+  is a checkpolicy error, which is also why a sibling `hal_face_motorola.additions.te` (sorted
+  before `hal_face_motorola.te`) failed to build.
+
+Evidence for every rule (rtwo, enforcing run, then a permissive run to see all denials):
+
+| Observation | Rule |
+|---|---|
+| camera provider and allocator worked with no denial | `typeattribute ... hal_camera_client` and `hal_graphics_allocator_client` |
+| preview black: `denied { read }` then `{ open }`, `{ write }`, `{ map }` on `kgsl-3d0` (`gpu_device`), then `validateBufferSize failed`, `registerBuffer failed`, `ANativeWindow_lock failed: 3` | `allow ... gpu_device:chr_file { getattr open read write ioctl map }` |
+| `denied { use } path="anon_inode:sync_file" tcontext=surfaceflinger` | `allow ... surfaceflinger:fd use` |
+
+Those are the only denials for the domain in the permissive run, which covered enrollment with
+the preview, several unlocks and a removal; no `audit_lost` / `rate limit exceeded` line falls
+inside it, and nothing denies anyone else access to this domain.
+
+* The GPU node is needed because Qualcomm's gralloc client code (`libadreno_utils`, `libgsl`, both
+  mapped into this process) validates an imported RGBA buffer by opening and mapping it. Anything
+  that produces RGB buffers for another process ends there (`rs` and `gpu_sphal_domain` have the
+  same access in system/sepolicy). It is the GPU driver's ioctl surface, so it is an explicit
+  set and not `rw_file_perms`. `getattr` and `ioctl` were granted during the run that revealed
+  `write` and `map`, so they were never shown to be unneeded; the node is driven through ioctl.
+* The sync fence rule is the one stock `hal_camera` has, for the same reason: this process is the
+  producer of the consumer's BufferQueue.
+* `hal_client_domain(hal_face_motorola, hal_camera)` must not be used: in the recovery policy
+  (`target_full_treble` not `true`) it also does `typeattribute $1 hal_camera`, which violates
+  `neverallow { halserverdomain -hal_camera_server } camera_device:chr_file *`.
+* The earlier `setattr` denial on the data directory was a `chmod()` in this code, not a
+  missing rule; the stock `hal_face` policy gives `rw_dir_perms`, which has no `setattr`.
+* No neverallow in system/sepolicy covers this domain for these rules (the `gpu_device`
+  neverallows name specific app and zygote domains).
+
+To check for new denials after a change, put `permissive hal_face_motorola;` in the ArcSoft file
+temporarily (never commit it), exercise enroll/unlock/remove/reboot, and collect
+`adb logcat -b all -d | grep "avc: .*hal_face_motorola"` plus the same from `dmesg`.
 
 ## Tests (host, no Android tree)
 

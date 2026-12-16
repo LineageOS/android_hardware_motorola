@@ -1,0 +1,46 @@
+type hal_face_isv, domain;
+type hal_face_isv_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_face_isv)
+
+# The Tetras HAL is a face HAL server: hal_server_domain() puts it in
+# hal_face_server, which together with hal_attribute_service(hal_face,
+# hal_face_service) in hal_face.te is what lets its IFace/default instance
+# register. The hal_face attribute also brings binder_use() and the
+# face_vendor_data_file rules with it.
+hal_server_domain(hal_face_isv, hal_face)
+
+# The Tetras HAL captures through libcamera2ndk_vendor, and on this tree that
+# cannot work, so neither camera client attribute is granted:
+#   * For vantage the only module providing the library is this tree's own AIDL
+#     build (frameworks/av/camera/ndk, vendor: true): the engine prebuilt's
+#     shared_libs list resolves to it, and since that prebuilt is in
+#     PRODUCT_PACKAGES the Make install closure installs the library with it,
+#     so the HAL starts - it is capture that fails. The only prebuilt copy
+#     pinned anywhere in the tree is hiphi's HIDL one. That AIDL library resolves
+#     android.frameworks.cameraservice.service.ICameraService/default through
+#     AServiceManager, which in a vendor process talks to /dev/vndbinder. The
+#     instance belongs to cameraserver and is served on /dev/binder
+#     (fwk_camera_service), so it is never found; and cameraserver's policy
+#     has no binder_call() into any vendor domain, so the
+#     ICameraDeviceCallback side could not come back here either.
+#   * A HIDL camera2ndk (hiphi's prebuilt NEEDs
+#     android.frameworks.cameraservice.service@2.x) needs hwservice_manager find
+#     on fwk_camera_hwservice instead. This build has exactly one such grant,
+#     QTI's for vendor_biometricsface in
+#     qva/vendor/kalama/hal_biometricsface.te, and it does not apply to
+#     hal_face_isv. hal_camera_client only covers hal_camera_hwservice and
+#     hal_camera_service, the vendor provider's interfaces.
+# What hal_camera_client does cover is a client of the provider's
+# android.hardware.camera.provider.ICameraProvider on /dev/vndbinder: find on
+# hal_camera_service, binder_call() both ways with hal_camera_server (the
+# provider-to-client direction is in hal_camera.te) and gralloc buffers handed
+# over as fds. Restore both hal_client_domain() lines if this HAL is ever
+# re-plumbed onto that AIDL. A face HAL must not hold camera_device itself -
+# the neverallow in hal_camera.te reserves that for hal_camera_server.
+
+# The service's rc creates /data/vendor/{.face,tetras_data,tzstorage}, which
+# have no dedicated label in this tree, so let the domain write plain vendor
+# data. Drop this once those paths get a type of their own.
+allow hal_face_isv vendor_data_file:dir create_dir_perms;
+allow hal_face_isv vendor_data_file:file create_file_perms;

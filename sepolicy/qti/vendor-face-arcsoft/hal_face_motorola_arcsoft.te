@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Extra rules for the ArcSoft implementation of android.hardware.biometrics.face
+# (hardware/motorola/aidl/face, MOTOROLA_FACE.HAS_ARCSOFT_FACE_UNLOCK). Added by
+# SEPolicy.mk only for devices that enable it. The hal_face_motorola domain itself is
+# declared in ../vendor/hal_face_motorola.te, which must come first in
+# BOARD_VENDOR_SEPOLICY_DIRS (a typeattribute on a type that is not declared yet is a
+# checkpolicy error).
+
+# This HAL reads frames from the camera provider HAL and allocates graphic buffers.
+#
+# The camera attribute is set directly, NOT through hal_client_domain(...,
+# hal_camera): that macro expands, wherever target_full_treble is not "true" (the
+# recovery policy is built that way), to a second `typeattribute $1 hal_camera`, which
+# puts this domain in the combined hal_camera attribute and hands it camera_device.
+# hal_camera.te forbids that ("neverallow { halserverdomain -hal_camera_server }
+# camera_device:chr_file *"), and the recovery sepolicy build fails. These two
+# attributes are what carries the rules actually needed:
+#   * hal_camera_client: binder_call() to the provider and back (the provider calls our
+#     ICameraDeviceCallback), and finding hal_camera_service.
+#   * hal_graphics_allocator_client: binder_call() to the allocator, and the
+#     "allow { hal_camera_client hal_camera_server } hal_graphics_allocator:fd use" that
+#     lets camera buffers cross between this HAL and the provider.
+typeattribute hal_face_motorola hal_camera_client;
+typeattribute hal_face_motorola hal_graphics_allocator_client;
+
+# The enrollment preview draws into a Surface that Settings owns: dequeueBuffer returns an
+# RGBA GraphicBuffer that this process imports. Qualcomm's gralloc client code
+# (qdgralloc -> libadreno_utils / libgsl, both mapped into this process, see
+# /proc/<pid>/maps) validates the buffer by opening and mapping the Adreno node. Without
+# access the import fails (GraphicBufferMapper::validateBufferSize, "registerBuffer
+# failed"), ANativeWindow_lock returns an error and the preview stays black, while
+# enrollment and authentication, which never touch an RGB buffer, keep working.
+#
+# Observed, in this order (enforcing run, then a permissive run with the rule below
+# reduced to getattr/open/read/ioctl):
+#   avc: denied { read }  name="kgsl-3d0"        tcontext=gpu_device tclass=chr_file
+#   avc: denied { open }  path="/dev/kgsl-3d0"   tcontext=gpu_device tclass=chr_file
+#   avc: denied { write } name="kgsl-3d0"        tcontext=gpu_device tclass=chr_file
+#   avc: denied { map }   path="/dev/kgsl-3d0"   tcontext=gpu_device tclass=chr_file
+#
+# Not rw_file_perms: no append, lock or watch. getattr and ioctl were granted in the run
+# that produced the last two lines, so they were never shown to be unneeded; the node is
+# driven entirely through ioctl, so ioctl is kept. Same precedent as rs and
+# gpu_sphal_domain in system/sepolicy.
+allow hal_face_motorola gpu_device:chr_file { getattr open read write ioctl map };
+
+# The Surface's consumer (surfaceflinger, via the BufferQueue) returns release fences as
+# sync_file fds, and this process is the producer, so it has to use them. Observed:
+#   avc: denied { use } path="anon_inode:sync_file" scontext=hal_face_motorola
+#   tcontext=surfaceflinger tclass=fd
+# Stock hal_camera has the same rule for the same reason (hal_camera.te).
+allow hal_face_motorola surfaceflinger:fd use;

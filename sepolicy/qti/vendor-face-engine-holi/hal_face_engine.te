@@ -1,0 +1,29 @@
+# QTI's vendor_biometricsface domain only exists for the TARGET_BOARD_PLATFORM
+# values whose qva policy defines it (kona, lahaina, taro, kalama, ...). holi -
+# the sm6375/sm4350/sm4375 family - has none, so this is its equivalent: it
+# confines the vendor HIDL face engine shim and gives it the same device access
+# QTI grants on the SoCs that have the domain.
+type hal_face_engine, domain;
+type hal_face_engine_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_face_engine)
+
+# The engine is the vendor side of the HIDL face HAL. hal_server_domain() puts
+# it in hal_face_server, which together with hal_attribute_hwservice(hal_face,
+# hal_face_hwservice) in system/sepolicy/private/hal_face.te is what lets it
+# register IBiometricsFace/default - the instance this repository's AIDL HAL
+# finds through hwservicemanager.
+hal_server_domain(hal_face_engine, hal_face)
+
+# Device access mirroring QTI's vendor_biometricsface: firmware and model data
+# through adsprpc, buffers through ION and the TEE.
+r_dir_file(hal_face_engine, adsprpcd_file)
+allow hal_face_engine ion_device:chr_file rw_file_perms;
+allow hal_face_engine tee_device:chr_file rw_file_perms;
+hal_client_domain(hal_face_engine, hal_graphics_allocator);
+get_prop(hal_face_engine, vendor_adsprpc_prop);
+
+# The engine captures the enrollment frames itself through
+# libcamera2ndk_vendor, which resolves the deprecated HIDL cameraservice.
+allow hal_face_engine fwk_camera_hwservice:hwservice_manager find;
+allow hal_face_engine hidl_token_hwservice:hwservice_manager find;
