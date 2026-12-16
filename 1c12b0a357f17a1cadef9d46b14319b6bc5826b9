@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8f26fd_00ed4d30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19252
+      },
+      "writtenOn": "2026-12-16T22:04:11Z",
+      "side": 1,
+      "message": "non-arcsoft face unlock aidl isn\u0027t fully ready yet, it\u0027s still buggy, should we just separate it into a different aidl?",
+      "revId": "1c12b0a357f17a1cadef9d46b14319b6bc5826b9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
