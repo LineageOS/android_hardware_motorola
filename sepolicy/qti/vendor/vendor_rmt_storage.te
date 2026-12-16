@@ -1,1 +1,3 @@
 get_prop(vendor_rmt_storage, vendor_radio_prop)
+
+allow vendor_rmt_storage vendor_persist_rfs_file:file rw_file_perms;
