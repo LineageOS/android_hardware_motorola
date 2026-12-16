@@ -1,5 +1,9 @@
 # Motorola AIDL face HAL (HIDL engine front-end)
 
+> The ArcSoft implementation (`../README.md`) replaces this one on devices that ship
+> ArcSoft's FaceID SDK; a device opts in with `MOTOROLA_FACE.HAS_ARCSOFT_FACE_UNLOCK`.
+> This document describes the HIDL front-end, which stays the default.
+
 `android.hardware.biometrics.face-service.motorola` is an AIDL V4
 `android.hardware.biometrics.face.IFace` implementation for Motorola devices.
 

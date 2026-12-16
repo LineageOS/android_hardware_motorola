@@ -3,34 +3,124 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-// AIDL front-end for the vendor's HIDL face@1.0 engine, see hidl/README.md.
+// Two implementations of the same service share one binary name:
+//
+//   * default (MOTOROLA_FACE.HAS_ARCSOFT_FACE_UNLOCK = false): the HIDL
+//     face@1.0 -> AIDL V4 adapter in hidl/, for devices that ship a vendor HIDL
+//     face engine.
+//   * HAS_ARCSOFT_FACE_UNLOCK = true: the ArcSoft engine in this directory, AIDL
+//     V5, which drives libarcsoft_faceid.so and the camera HAL directly.
+//
+// A device opts in from its BoardConfig/device makefile:
+//   $(call soong_config_set_bool, MOTOROLA_FACE, HAS_ARCSOFT_FACE_UNLOCK, true)
+soong_config_module_type {
+    name: "motorola_face_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "MOTOROLA_FACE",
+    bool_variables: ["HAS_ARCSOFT_FACE_UNLOCK"],
+    properties: [
+        "srcs",
+        "shared_libs",
+        "static_libs",
+        "init_rc",
+        "vintf_fragments",
+    ],
+}
+
+motorola_face_cc_defaults {
+    name: "android.hardware.biometrics.face-service.motorola_defaults",
+    soong_config_variables: {
+        HAS_ARCSOFT_FACE_UNLOCK: {
+            srcs: [
+                "Face.cpp",
+                "FrameSource.cpp",
+                "PreviewRenderer.cpp",
+                "ProviderFrameSource.cpp",
+                "Session.cpp",
+                "service.cpp",
+            ],
+            static_libs: [
+                "libaidlcommonsupport",
+                "libface_motorola_core",
+            ],
+            shared_libs: [
+                "android.hardware.biometrics.face-V5-ndk",
+                "android.hardware.camera.common-V1-ndk",
+                "android.hardware.camera.device-V4-ndk",
+                "android.hardware.camera.metadata-V3-ndk",
+                "android.hardware.camera.provider-V4-ndk",
+                "android.hardware.common.fmq-V1-ndk",
+                "android.hardware.graphics.common-V7-ndk",
+                "libcamera_metadata",
+                "libcutils",
+                "libdl",
+                "libfmq",
+            ],
+            init_rc: ["android.hardware.biometrics.face-service.motorola.rc"],
+            vintf_fragments: ["android.hardware.biometrics.face-service.motorola.xml"],
+            conditions_default: {
+                srcs: [
+                    "hidl/Face.cpp",
+                    "hidl/HidlFace.cpp",
+                    "hidl/Session.cpp",
+                    "hidl/service.cpp",
+                ],
+                shared_libs: [
+                    "android.hardware.biometrics.face-V4-ndk",
+                    "android.hardware.biometrics.face@1.0",
+                    "libhidlbase",
+                    "libutils",
+                ],
+                init_rc: ["hidl/android.hardware.biometrics.face-service.motorola.rc"],
+                vintf_fragments: ["hidl/android.hardware.biometrics.face-service.motorola.xml"],
+            },
+        },
+    },
+}
+
 cc_binary {
     name: "android.hardware.biometrics.face-service.motorola",
-    init_rc: ["hidl/android.hardware.biometrics.face-service.motorola.rc"],
-    vintf_fragments: ["hidl/android.hardware.biometrics.face-service.motorola.xml"],
+    defaults: ["android.hardware.biometrics.face-service.motorola_defaults"],
     vendor: true,
     relative_install_path: "hw",
     cpp_std: "gnu++20",
     // The generated face AIDL headers include <android/native_window_aidl.h>,
     // which the LLNDK libnativewindow does not export to a vendor module.
     header_libs: ["libnativewindow_headers"],
-    srcs: [
-        "hidl/Face.cpp",
-        "hidl/HidlFace.cpp",
-        "hidl/Session.cpp",
-        "hidl/service.cpp",
-    ],
     shared_libs: [
         "android.hardware.biometrics.common-V4-ndk",
-        "android.hardware.biometrics.face-V4-ndk",
-        "android.hardware.biometrics.face@1.0",
         "android.hardware.common-V2-ndk",
         "android.hardware.keymaster-V4-ndk",
         "libbase",
         "libbinder_ndk",
-        "libhidlbase",
         "liblog",
+        // Required by the generated FaceEnrollOptions code, whose Surface
+        // field is aidl::android::hardware::NativeWindow: its inline parcel
+        // helpers call the LLNDK ANativeWindow_readFromParcel/writeToParcel.
+        // Also provides AHardwareBuffer for the camera path. Keep it.
         "libnativewindow",
-        "libutils",
+    ],
+}
+
+// Portable ArcSoft engine: ABI + orchestration, template storage, policy, NV21.
+// Built unconditionally (it has no effect unless something links it); the same
+// sources are unit tested on a development host, see tests/Makefile.
+cc_library_static {
+    name: "libface_motorola_core",
+    vendor: true,
+    cpp_std: "gnu++20",
+    srcs: [
+        "core/ArcEngine.cpp",
+        "core/ArcSdk.cpp",
+        "core/Nv21.cpp",
+        "core/Policy.cpp",
+        "core/Preview.cpp",
+        "core/TemplateStore.cpp",
+    ],
+    export_include_dirs: ["."],
+    shared_libs: [
+        "libbase",
+        "libdl",
+        "liblog",
     ],
 }
