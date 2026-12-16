@@ -4,3 +4,7 @@ allow vendor_thermal-engine vendor_thermal_device:chr_file rw_file_perms;
 r_dir_file(vendor_thermal-engine, vendor_sysfs_graphics)
 r_dir_file(vendor_thermal-engine, vendor_sysfs_usb_supply)
 allow vendor_thermal-engine proc_pid_max:file r_file_perms;
+
+# Allow thermal-engine to go through hwmon nodes
+allow vendor_thermal-engine vendor_sysfs_hwmon:file r_file_perms;
+allow vendor_thermal-engine vendor_sysfs_hwmon:dir r_dir_perms;
