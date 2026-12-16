@@ -27,9 +27,10 @@ class FrameSource {
     virtual void stop() = 0;
 };
 
-// Returns the source for this device: the front camera read through the camera provider
-// HAL. nullptr means none is available (the HAL then reports HW_UNAVAILABLE for
-// enroll/authenticate).
+// Returns the source for this device: the camera provider backed source, or on
+// ro.debuggable builds with vendor.face.motorola.frame_source=dir the
+// DirectoryFrameSource that replays NV21 files. nullptr means none is available
+// (the HAL then reports HW_UNAVAILABLE for enroll/authenticate).
 std::unique_ptr<FrameSource> createFrameSource();
 
 // Front camera through ICameraProvider (ProviderFrameSource.cpp).

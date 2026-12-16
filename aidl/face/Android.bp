@@ -124,3 +124,22 @@ cc_library_static {
         "liblog",
     ],
 }
+
+// Bring-up tool: runs the engine on NV21 files, no camera, no framework. Debug builds only:
+// install it with PRODUCT_PACKAGES_DEBUG, never PRODUCT_PACKAGES.
+//   adb root
+//   adb push frames /data/vendor/face_motorola_test/frames
+//   adb shell /vendor/bin/face-arcfi-tool enroll /data/vendor/face_motorola_test/frames 640 480
+//   adb shell /vendor/bin/face-arcfi-tool auth   /data/vendor/face_motorola_test/frames 640 480
+cc_binary {
+    name: "face-arcfi-tool",
+    vendor: true,
+    cpp_std: "gnu++20",
+    srcs: ["tools/arcfi_tool.cpp"],
+    static_libs: ["libface_motorola_core"],
+    shared_libs: [
+        "libbase",
+        "libdl",
+        "liblog",
+    ],
+}

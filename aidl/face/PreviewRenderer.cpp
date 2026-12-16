@@ -7,7 +7,10 @@
 
 #include "PreviewRenderer.h"
 
+#include "DebugProperties.h"
+
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 #include <android/hardware_buffer.h>
 
 #include <chrono>
@@ -20,8 +23,8 @@ namespace {
 
 // Side of the square the preview is drawn at. The camera frame is only 640x480, so
 // there is nothing to gain from the 1080x1080 Settings asks for; the compositor
-// scales the buffer to the view.
-constexpr int kPreviewSize = 480;
+// scales the buffer to the view. 0 keeps whatever size the surface already has.
+constexpr int kDefaultPreviewSize = 480;
 constexpr auto kMinFrameInterval = std::chrono::milliseconds(33);
 constexpr int kMaxLockFailures = 60;
 
@@ -58,7 +61,8 @@ void PreviewRenderer::stop() {
 }
 
 void PreviewRenderer::loop() {
-    int rc = ANativeWindow_setBuffersGeometry(mWindow, kPreviewSize, kPreviewSize,
+    const int size = debugInt("vendor.face.motorola.preview_size", kDefaultPreviewSize);
+    int rc = ANativeWindow_setBuffersGeometry(mWindow, size > 0 ? size : 0, size > 0 ? size : 0,
                                               WINDOW_FORMAT_RGBA_8888);
     if (rc != 0) LOG(WARNING) << "setBuffersGeometry failed: " << rc << ", using the surface as is";
 

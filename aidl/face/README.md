@@ -23,7 +23,8 @@ Two implementations share the binary name
   $(call soong_config_set_bool, MOTOROLA_FACE, HAS_ARCSOFT_FACE_UNLOCK, true)
   ```
   This switches sources, libraries, init rc and the VINTF fragment (AIDL V5)
-  together. Add `android.hardware.biometrics.face-service.motorola` to `PRODUCT_PACKAGES`.
+  together. Add `android.hardware.biometrics.face-service.motorola` to `PRODUCT_PACKAGES`
+  and the bring-up tool `face-arcfi-tool` to `PRODUCT_PACKAGES_DEBUG` (debug builds only).
 
 ## What the vendor APK did, and where it lives now
 
@@ -66,7 +67,7 @@ bridge does it:
 ## SDK status codes: what is known
 
 Sources: the vendor APK's `ArcImpl.convertErrorCode` and `FaceAuthService`
-bytecode, the JNI bridge, and the first on-device runs.
+bytecode, the JNI bridge, and the first on-device `face-arcfi-tool` run.
 
 | SDK status | Seen from | What we know |
 |---|---|---|
@@ -125,10 +126,10 @@ vendor domain like this one, so its callbacks could not reach the HAL. The provi
 the interface vendor policy covers (`hal_camera.te` lets it call its clients).
 
 * Provider: the first declared non-external `ICameraProvider` instance
-  (`vendor_qti/0` on rtwo).
+  (`vendor_qti/0` on rtwo); `vendor.face.motorola.camera_provider` overrides it.
 * Camera: the first device with `LENS_FACING_FRONT` that lists 640x480
-  YUV_420_888, the way the vendor app picked by facing rather than by fixed id (it is
-  `1` on rtwo). All candidates are logged.
+  YUV_420_888, preferring id `1` (`vendor.face.motorola.camera_id`), the way the
+  vendor app picked by facing rather than by fixed id. All candidates are logged.
 * One 640x480 YUV_420_888 output stream, 2-4 `AHardwareBuffer`s (CPU read), the
   `PREVIEW` template, repeated requests; each result is converted with
   `yuv420ToNv21()` (real plane/pixel strides from `AHardwareBuffer_lockPlanes`)
@@ -174,6 +175,16 @@ the interface vendor policy covers (`hal_camera.te` lets it call its clients).
   BUFFER (stream 0) errors: the HAL could not produce metadata or fill the buffer.
   That does not say why; that needs the CamX log.
 
+Bring-up switches (no rebuild), read at the start of each operation. **They are honoured only
+on builds with `ro.debuggable=1`** (`DebugProperties.h`); on a user build the defaults always
+apply, so no property can change how the camera or the matcher is driven, and none of them
+needs a property context:
+```
+setprop vendor.face.motorola.camera_vendor_tag 0     # no is_mot_faceunlock anywhere
+setprop vendor.face.motorola.camera_hal_bufmgr 0     # force client-managed (1 = HAL-managed)
+setprop vendor.face.motorola.camera_width 1280       # and ..._height 720
+setprop vendor.face.motorola.camera_id 1
+```
 Logs worth reading with the HAL's: `HalStream: ... producerUsage= consumerUsage=
 overrideFormat= overrideDataSpace=`, `PREVIEW template: N bytes`, `Session
 parameters: N bytes`, `First frame delivered`. What to collect on a failure:
@@ -200,6 +211,12 @@ Known risks, to be settled with logs:
   each case is logged and fails closed.
 * SELinux: see the "SELinux" section.
 
+`DirectoryFrameSource` (debug builds, `setprop vendor.face.motorola.frame_source
+dir`) replays `.nv21` files from `/data/vendor/face_motorola_test/frames`, so the
+enroll/unlock UI and lockout can be exercised without the camera. The HAL domain has no
+rule for that directory (a debug-only path does not belong in the shipped policy), so with
+SELinux enforcing use `setenforce 0` or a local rule while testing with it.
+
 ## Enrollment preview
 
 Lineage's Settings (`config_face_enroll_hal_owns_camera = true`) creates a
@@ -220,7 +237,8 @@ deprecated and not used). A device with one front camera must report
 * The preview stops before the terminal enrollment callback, because the framework
   releases the surface right after it. A surface that cannot be locked makes the
   renderer give up after about two seconds; the enrollment itself is never affected.
-* Size: the renderer asks for a 480x480 buffer and the compositor scales it. Overlaying
+* Size: the renderer asks for a 480x480 buffer (`vendor.face.motorola.preview_size`,
+  0 keeps the surface's own size) and the compositor scales it. Overlaying
   `face_preview_width/height` to 480 in the device tree makes the two agree.
 * Not handled: a device rotated away from its natural orientation during enrollment.
 
@@ -274,6 +292,24 @@ inside it, and nothing denies anyone else access to this domain.
 To check for new denials after a change, put `permissive hal_face_motorola;` in the ArcSoft file
 temporarily (never commit it), exercise enroll/unlock/remove/reboot, and collect
 `adb logcat -b all -d | grep "avc: .*hal_face_motorola"` plus the same from `dmesg`.
+
+## Bring-up on a device
+
+1. Engine only, no camera, no framework:
+   ```
+   python3 tools/jpg_to_nv21.py photo.jpg frames --augment 24
+   adb root
+   adb push frames /data/vendor/face_motorola_test/frames
+   adb shell face-arcfi-tool enroll /data/vendor/face_motorola_test/frames 640 480
+   adb shell face-arcfi-tool auth   /data/vendor/face_motorola_test/frames 640 480
+   adb shell face-arcfi-tool auth   /path/to/another_person 640 480
+   ```
+   Every SDK status is printed in decimal and hex. Send that output: it is how
+   the unnamed 0x70xx codes, the meaning of the offset-20 flag, and whether
+   `Recognize` rejects spoofs are going to be settled.
+2. Through the framework: `adb shell setprop ctl.start vendor.face-hal-motorola`
+   (needs the VINTF fragment and SELinux; send `adb logcat -b all | grep -E
+   "avc: +denied|face"`).
 
 ## Tests (host, no Android tree)
 
