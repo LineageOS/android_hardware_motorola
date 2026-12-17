@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431d2ea5_01080154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32674
+      },
+      "writtenOn": "2026-12-17T03:44:16Z",
+      "side": 1,
+      "message": "setattr is still needed:\n\n```\n[   19.979261] type\u003d1400 audit(1797402185.518:17): avc:  denied  { setattr } for  comm\u003d\"chown\" name\u003d\"calibration_data\" dev\u003d\"sysfs\" ino\u003d55310 scontext\u003du:r:vendor_mmi_laser:s0 tcontext\u003du:object_r:vendor_sysfs_input:s0 tclass\u003dfile permissive\u003d1\n```",
+      "revId": "0cf40ebb92e6853feb939b8dff58538f07f7853c",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
