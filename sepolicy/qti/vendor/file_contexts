@@ -8,6 +8,7 @@
 /dev/block/platform/soc/1d84000\.ufshc/sd[df]                   u:object_r:vendor_gpt_block_device:s0
 /dev/block/platform/soc/4744000\.sdhci/by-name/fsg_[ab]         u:object_r:vendor_modem_efs_partition_device:s0
 /dev/block/platform/soc/4744000\.sdhci/by-name/logo_[ab]        u:object_r:vendor_custom_ab_block_device:s0
+/dev/block/platform/soc/4744000\.sdhci/by-name/multiimgoem_[ab] u:object_r:vendor_custom_ab_block_device:s0
 /dev/block/platform/soc/4744000\.sdhci/by-name/prov_[ab]        u:object_r:vendor_custom_ab_block_device:s0
 /dev/block/platform/soc/4744000\.sdhci/by-name/storsec_[ab]     u:object_r:vendor_custom_ab_block_device:s0
 /dev/block/platform/soc/4804000\.ufshc/by-name/fsg_[ab]         u:object_r:vendor_modem_efs_partition_device:s0
