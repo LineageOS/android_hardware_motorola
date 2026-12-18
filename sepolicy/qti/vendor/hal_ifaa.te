@@ -8,8 +8,7 @@ init_daemon_domain(hal_ifaa_default)
 binder_call(hal_ifaa_client, hal_ifaa_server)
 
 # Add hwservice related rules
-add_hwservice(hal_ifaa_server, hal_ifaa_hwservice)
-allow hal_ifaa_client hal_ifaa_hwservice:hwservice_manager find;
+hal_attribute_hwservice(hal_ifaa, hal_ifaa_hwservice)
 
 allow hal_ifaa_server tee_device:chr_file rw_file_perms;
 allow hal_ifaa_server ion_device:chr_file r_file_perms;
