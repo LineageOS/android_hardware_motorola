@@ -33,6 +33,23 @@
       "message": "@luizpaulorodrigues2005@gmail.com\n\nComment deletion accidental - but I don\u0027t see this issue on troika? Any idea why you hit and I don\u0027t?",
       "revId": "db783c99fe158497ed546dc9654430c336fe75e0",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de93d55_96df44b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19979
+      },
+      "writtenOn": "2026-12-18T04:25:12Z",
+      "side": 1,
+      "message": "I would just add the firstOrNull + flash check",
+      "revId": "db783c99fe158497ed546dc9654430c336fe75e0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
