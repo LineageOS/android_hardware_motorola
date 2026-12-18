@@ -68,6 +68,60 @@
       "parentUuid": "4de93d55_96df44b9",
       "revId": "db783c99fe158497ed546dc9654430c336fe75e0",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f831ea8_628f499d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38478
+      },
+      "writtenOn": "2026-12-18T14:58:02Z",
+      "side": 1,
+      "message": "The device in question is the \u0027kane\u0027 (Motorola One Vision). The issue occurs consistently, regardless of the circumstances: the last rear camera in the list is camera 2 (an S5K5E9 depth sensor, which lacks a flash). Since `return@forEach` does not actually break the loop, this camera ends up being selected—resulting in the device vibrating while the flashlight fails to turn on.\n\nRegarding PS1, I initially assumed that because the fields were declared after `cameraManager`, the `\u003d null` assignment for `rearCameraId` would execute subsequently and overwrite the value selected during the `apply` block. I was mistaken; PS2 preserves the original order and functions correctly on the \u0027kane\u0027 device, which is why that specific part was removed.",
+      "parentUuid": "91591bf5_08b3be54",
+      "revId": "db783c99fe158497ed546dc9654430c336fe75e0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e15253_98cb8f87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38478
+      },
+      "writtenOn": "2026-12-18T14:58:02Z",
+      "side": 1,
+      "message": "Tested on the Kane, using the gesture of turning the flashlight on and off 4 times.",
+      "parentUuid": "d092c4d8_64965b42",
+      "revId": "db783c99fe158497ed546dc9654430c336fe75e0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ee328b_1ba1cd83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38478
+      },
+      "writtenOn": "2026-12-18T14:58:02Z",
+      "side": 1,
+      "message": "It’s just a hypothesis of mine, but since the troika device has a 4th camera (OV16885C) following the S5K5E9, if this 4th camera is rear-facing and includes a flash, then the `rearCameraId` gets assigned to it, and the bug doesn\u0027t appear.\n\nIf you want to verify this, run `dumpsys media.camera` on the troika device.",
+      "parentUuid": "5c709d84_cfaa840d",
+      "revId": "db783c99fe158497ed546dc9654430c336fe75e0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
