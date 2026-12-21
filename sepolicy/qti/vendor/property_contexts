@@ -1,7 +1,7 @@
 # Camera
 persist.vendor.media.recorder.flip    u:object_r:vendor_camera_prop:s0
-ro.vendor.camera.res.fmq.size         u:object_r:vendor_camera_prop:s0
 ro.vendor.camera.req.fmq.size         u:object_r:vendor_camera_prop:s0
+ro.vendor.camera.res.fmq.size         u:object_r:vendor_camera_prop:s0
 vendor.camera.coming.cts              u:object_r:vendor_camera_prop:s0
 vendor.camera.led.torchmode           u:object_r:vendor_camera_prop:s0
 
@@ -33,13 +33,13 @@ persist.vendor.sys.fp.                 u:object_r:vendor_mot_fingerprint_prop:s0
 vendor.fingerprint                     u:object_r:vendor_mot_fingerprint_prop:s0
 vendor.gf.                             u:object_r:vendor_mot_fingerprint_prop:s0
 vendor.goodix.                         u:object_r:vendor_mot_fingerprint_prop:s0
-vendor.hw.fps.ident                    u:object_r:vendor_mot_fingerprint_prop:s0
 vendor.hw.fingerprint.status           u:object_r:vendor_mot_fingerprint_prop:s0
+vendor.hw.fps.ident                    u:object_r:vendor_mot_fingerprint_prop:s0
 
 # Motorola touch
-vendor.hw.touch.                   u:object_r:vendor_mot_touch_prop:s0
 ro.vendor.touch.fw_version         u:object_r:vendor_mot_touch_prop:s0
 ro.vendor.touch.supplier_vendor    u:object_r:vendor_mot_touch_prop:s0
+vendor.hw.touch.                   u:object_r:vendor_mot_touch_prop:s0
 
 # NFC
 persist.vendor.nfc.     u:object_r:vendor_nfc_prop:s0
