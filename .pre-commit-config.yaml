@@ -18,3 +18,7 @@ repos:
     hooks:
       - id: pretty-format-kotlin
         args: [--autofix, --ktfmt, --ktfmt-style=kotlinlang]
+  - repo: https://github.com/LineageOS/scripts
+    rev: main
+    hooks:
+      - id: sepolicy-contexts-format
