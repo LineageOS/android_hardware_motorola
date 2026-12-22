@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# The ArcSoft face HAL. The AIDL labels in system/sepolicy only cover the .example
+# and .default instance names, so without this the binary would stay vendor_file
+# with no init transition and never publish IFace/default.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.face-service\.arcsoft\.motorola    u:object_r:hal_face_motorola_arcsoft_exec:s0
