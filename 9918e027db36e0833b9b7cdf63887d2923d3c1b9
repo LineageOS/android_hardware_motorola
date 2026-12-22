@@ -97,6 +97,30 @@
       },
       "revId": "9918e027db36e0833b9b7cdf63887d2923d3c1b9",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193390c6_793b48b5",
+        "filename": "packages/MotoActions/res/xml/actions_panel.xml",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 34224
+      },
+      "writtenOn": "2026-12-22T21:51:58Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "942dbe05_bf6860de",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 75
+      },
+      "revId": "9918e027db36e0833b9b7cdf63887d2923d3c1b9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
