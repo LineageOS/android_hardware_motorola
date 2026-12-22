@@ -16,6 +16,24 @@
       "message": "This should be defined in qcom sepolicy, this is a qcom partition",
       "revId": "41730e368963d7b2a1b94e658418a80692b6ce23",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11429972_25990848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32674
+      },
+      "writtenOn": "2026-12-22T02:31:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a063d711_5adbef60",
+      "revId": "41730e368963d7b2a1b94e658418a80692b6ce23",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
