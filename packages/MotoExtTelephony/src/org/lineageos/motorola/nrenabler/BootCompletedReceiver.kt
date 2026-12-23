@@ -19,17 +19,17 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
         val enabled = context.resources.getBoolean(R.bool.config_enableLegacySimSwitch)
         runCatching {
-                context.packageManager.setComponentEnabledSetting(
-                    ComponentName(context, SimSwitchActivity::class.java),
-                    if (enabled) {
-                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                    } else {
-                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-                    },
-                    PackageManager.DONT_KILL_APP,
-                )
-                Log.d(TAG, "SimSwitchActivity enabled=$enabled")
-            }
+            context.packageManager.setComponentEnabledSetting(
+                ComponentName(context, SimSwitchActivity::class.java),
+                if (enabled) {
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                } else {
+                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                },
+                PackageManager.DONT_KILL_APP,
+            )
+            Log.d(TAG, "SimSwitchActivity enabled=$enabled")
+        }
             .onFailure { Log.e(TAG, "Failed to set SimSwitchActivity state", it) }
     }
 

@@ -21,19 +21,19 @@ class SensorHelper(private val context: Context) {
 
     private fun dumpSensorsList() {
         runCatching {
-                context.openFileOutput("sensors.txt", Context.MODE_PRIVATE).use { out ->
-                    out.writer().use { writer ->
-                        val sensorList = sensorManager.getSensorList(Sensor.TYPE_ALL)
-                        sensorList.forEach { sensor ->
-                            writer.write(
-                                "sensor ${sensor.type} = ${sensor.name} " +
-                                    "max batch: ${sensor.fifoMaxEventCount} " +
-                                    "isWakeUp: ${sensor.isWakeUpSensor}"
-                            )
-                        }
+            context.openFileOutput("sensors.txt", Context.MODE_PRIVATE).use { out ->
+                out.writer().use { writer ->
+                    val sensorList = sensorManager.getSensorList(Sensor.TYPE_ALL)
+                    sensorList.forEach { sensor ->
+                        writer.write(
+                            "sensor ${sensor.type} = ${sensor.name} " +
+                                "max batch: ${sensor.fifoMaxEventCount} " +
+                                "isWakeUp: ${sensor.isWakeUpSensor}"
+                        )
                     }
                 }
             }
+        }
             .getOrElse { throw RuntimeException(it) }
     }
 

@@ -37,12 +37,11 @@ class QcrilMsgTunnelConnector(private val context: Context) {
                 qcrilMsgService = null
             }
         }
-    private val qcrilMsgServiceDeathRecipient =
-        IBinder.DeathRecipient {
-            Log.e(TAG, "QcrilMsgService Died")
-            context.unbindService(qcrilMsgTunnelConnection)
-            handler.postDelayed({ bindToQcrilMsgTunnelService() }, 4000)
-        }
+    private val qcrilMsgServiceDeathRecipient = IBinder.DeathRecipient {
+        Log.e(TAG, "QcrilMsgService Died")
+        context.unbindService(qcrilMsgTunnelConnection)
+        handler.postDelayed({ bindToQcrilMsgTunnelService() }, 4000)
+    }
 
     init {
         bindToQcrilMsgTunnelService()
