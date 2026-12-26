@@ -16,6 +16,24 @@
       "message": "Breaks non legacy-um sepolicy builds\nvendor_dataservice_app.te:1:ERROR \u0027unknown type vendor_hal_imsfactory_hwservice\u0027",
       "revId": "e24cb88760f5b77a64002698f0cb75adebe1f51f",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a71044_6b037b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19979
+      },
+      "writtenOn": "2026-12-26T15:05:49Z",
+      "side": 1,
+      "message": "error snippet taken from a mona build",
+      "parentUuid": "b0d06777_8f168b68",
+      "revId": "e24cb88760f5b77a64002698f0cb75adebe1f51f",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
