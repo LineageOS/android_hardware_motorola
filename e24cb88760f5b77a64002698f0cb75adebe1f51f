@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d06777_8f168b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19979
+      },
+      "writtenOn": "2026-12-26T15:04:57Z",
+      "side": 1,
+      "message": "Breaks non legacy-um sepolicy builds\nvendor_dataservice_app.te:1:ERROR \u0027unknown type vendor_hal_imsfactory_hwservice\u0027",
+      "revId": "e24cb88760f5b77a64002698f0cb75adebe1f51f",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
