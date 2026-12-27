@@ -34,6 +34,23 @@
       "parentUuid": "b0d06777_8f168b68",
       "revId": "e24cb88760f5b77a64002698f0cb75adebe1f51f",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490075f4_88f10220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19979
+      },
+      "writtenOn": "2026-12-27T08:46:04Z",
+      "side": 1,
+      "message": "This could have just been moved to sepolicy/qti/vendor/legacy-um/vendor_dataservice_app.te instead.",
+      "revId": "e24cb88760f5b77a64002698f0cb75adebe1f51f",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ],
   "submitRequirementResults": [
