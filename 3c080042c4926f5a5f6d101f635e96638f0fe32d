@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bb0f39_0d3993ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2026-12-27T16:49:08Z",
+      "side": 1,
+      "message": "Split legacy-um inclusion to the previous commit, to make it more like hardware/oplus",
+      "revId": "3c080042c4926f5a5f6d101f635e96638f0fe32d",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
