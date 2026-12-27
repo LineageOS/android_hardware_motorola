@@ -23,4 +23,7 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
 
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
     hardware/motorola/sepolicy/qti/public/common-um
+else
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    hardware/motorola/sepolicy/qti/vendor/legacy-um
 endif
