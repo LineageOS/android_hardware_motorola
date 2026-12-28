@@ -22,6 +22,30 @@
       },
       "revId": "3e7e8c9cef8a7ac2ca54a404d63b7209f6ea1f36",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67da1e97_7e44d8eb",
+        "filename": "libshims/libui/RectCompat.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-28T09:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6166fcd1_50be5ab4",
+      "range": {
+        "startLine": 2,
+        "startChar": 27,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "3e7e8c9cef8a7ac2ca54a404d63b7209f6ea1f36",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
