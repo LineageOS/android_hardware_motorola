@@ -1,0 +1,82 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// ArcSoft implementation of android.hardware.biometrics.face, AIDL V5. It drives
+// libarcsoft_faceid.so and the camera HAL directly, so it needs no vendor face engine
+// behind it and no build-time switch to pick it over one.
+//
+// Add android.hardware.biometrics.face-service.arcsoft.motorola to PRODUCT_PACKAGES on a
+// device that ships the ArcSoft SDK; nothing else selects it.
+cc_binary {
+    name: "android.hardware.biometrics.face-service.arcsoft.motorola",
+    vendor: true,
+    relative_install_path: "hw",
+    cpp_std: "gnu++20",
+    srcs: [
+        "Face.cpp",
+        "FrameSource.cpp",
+        "PreviewRenderer.cpp",
+        "ProviderFrameSource.cpp",
+        "Session.cpp",
+        "service.cpp",
+    ],
+    static_libs: [
+        "libaidlcommonsupport",
+        "libface_motorola_core",
+    ],
+    shared_libs: [
+        "android.hardware.biometrics.common-V4-ndk",
+        "android.hardware.biometrics.face-V5-ndk",
+        "android.hardware.camera.common-V1-ndk",
+        "android.hardware.camera.device-V4-ndk",
+        "android.hardware.camera.metadata-V3-ndk",
+        "android.hardware.camera.provider-V4-ndk",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "android.hardware.graphics.common-V7-ndk",
+        "android.hardware.keymaster-V4-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libcamera_metadata",
+        "libcutils",
+        "libdl",
+        "libfmq",
+        "liblog",
+        // Required by the generated FaceEnrollOptions code, whose Surface
+        // field is aidl::android::hardware::NativeWindow: its inline parcel
+        // helpers call the LLNDK ANativeWindow_readFromParcel/writeToParcel.
+        // Also provides AHardwareBuffer for the camera path. Keep it.
+        "libnativewindow",
+    ],
+    // The generated face AIDL headers include <android/native_window_aidl.h>,
+    // which the LLNDK libnativewindow does not export to a vendor module.
+    header_libs: ["libnativewindow_headers"],
+    init_rc: ["android.hardware.biometrics.face-service.arcsoft.motorola.rc"],
+    vintf_fragments: ["android.hardware.biometrics.face-service.arcsoft.motorola.xml"],
+}
+
+// Portable ArcSoft engine: ABI + orchestration, template storage, policy, NV21.
+// Built unconditionally (it has no effect unless something links it); the same
+// sources are unit tested on a development host, see tests/Makefile.
+cc_library_static {
+    name: "libface_motorola_core",
+    vendor: true,
+    cpp_std: "gnu++20",
+    srcs: [
+        "core/ArcEngine.cpp",
+        "core/ArcSdk.cpp",
+        "core/Nv21.cpp",
+        "core/Policy.cpp",
+        "core/Preview.cpp",
+        "core/ReplayGuard.cpp",
+        "core/TemplateStore.cpp",
+    ],
+    export_include_dirs: ["."],
+    shared_libs: [
+        "libbase",
+        "libdl",
+        "liblog",
+    ],
+}
