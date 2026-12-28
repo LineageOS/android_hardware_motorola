@@ -227,6 +227,13 @@ EnrollResult ArcEngine::enrollFrame(Nv21Frame& frame) {
     return result;
 }
 
+int ArcEngine::debugDetectRaw(Nv21Frame& frame, ArcDetectResult* out) {
+    std::lock_guard lock(mMutex);
+    if (mCtx == nullptr || !frame.valid() || out == nullptr) return kInvalidHandleOrParam;
+    ArcImage image = makeImage(frame);
+    return mSdk->detectFace(mCtx, &image, out);
+}
+
 AuthResult ArcEngine::authenticateFrame(Nv21Frame& frame) {
     std::lock_guard lock(mMutex);
     AuthResult result;

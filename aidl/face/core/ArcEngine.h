@@ -87,6 +87,16 @@ class ArcEngine {
 
     const std::string& sdkVersion() const { return mVersion; }
 
+    // Diagnostic only: never called by Session/the HAL, only by face-arcfi-tool's
+    // "dumpdetect" (see its usage comment). Runs ARC_FI_DetectFace on the already
+    // open engine's real context (so the device's actual tag is in effect, unlike a
+    // fresh standalone SDK instance) and hands back the raw struct bytes, which
+    // ArcEngine otherwise never exposes: it is how the open question about
+    // ArcDetectResult's 64 reserved bytes (eye state? gaze? landmarks? see
+    // README.md) gets settled with real frames instead of more static-analysis
+    // guessing. Returns the SDK status; *out is only meaningful when it is kOk.
+    int debugDetectRaw(Nv21Frame& frame, arc::ArcDetectResult* out);
+
   private:
     bool registerLocked(const std::vector<FeatureBlob>& templates);
     static arc::ArcImage makeImage(Nv21Frame& frame);

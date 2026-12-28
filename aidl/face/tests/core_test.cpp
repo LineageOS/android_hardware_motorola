@@ -48,6 +48,26 @@ std::string join(const std::vector<std::string>& v) {
     return s;
 }
 
+void testDebugDetectRaw() {
+    Rig r;
+    CHECK(r.engine->open("tagtagtag", {}));
+    Nv21Frame face = makeFrame(1, 5), none = makeFrame(0, 5);
+
+    ArcDetectResult out{};
+    CHECK(r.engine->debugDetectRaw(face, &out) == kOk);
+    CHECK(out.face_count == 1);
+    CHECK(r.engine->debugDetectRaw(none, &out) == kOk);
+    CHECK(out.face_count == 0);
+
+    // never touched by Session/the HAL; closing the engine must not crash it
+    CHECK(r.engine->debugDetectRaw(face, nullptr) == kInvalidHandleOrParam);
+    Nv21Frame bad;
+    CHECK(r.engine->debugDetectRaw(bad, &out) == kInvalidHandleOrParam);
+
+    Rig closed;
+    CHECK(closed.engine->debugDetectRaw(face, &out) == kInvalidHandleOrParam);
+}
+
 void testOpenOrder() {
     Rig r;
     CHECK(r.engine->open("0123456789abcdef0123456789abcdef", {}));
@@ -615,6 +635,7 @@ void testReplayGuard() {
 }  // namespace
 
 int main() {
+    testDebugDetectRaw();
     testOpenOrder();
     testEnrollment();
     testEnrollSdkStatuses();
