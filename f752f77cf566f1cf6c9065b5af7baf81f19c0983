@@ -33,6 +33,24 @@
       "message": "you can drop the comments",
       "revId": "f752f77cf566f1cf6c9065b5af7baf81f19c0983",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd7d6d8_2624e36c",
+        "filename": "packages/MotoActions/src/org/lineageos/settings/device/actions/ChopForTorch.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 32253
+      },
+      "writtenOn": "2026-12-29T20:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b315069_564c7411",
+      "revId": "f752f77cf566f1cf6c9065b5af7baf81f19c0983",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
