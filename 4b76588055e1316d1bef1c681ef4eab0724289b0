@@ -24,6 +24,30 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ca78ab_677eb183",
+        "filename": "sepolicy/qti/vendor/hal_audio_default.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 32253
+      },
+      "writtenOn": "2026-12-29T20:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d4bcf5d_a3266586",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 55
+      },
+      "revId": "4b76588055e1316d1bef1c681ef4eab0724289b0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ec5038f_c43a5240",
@@ -64,6 +88,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082621f6_de0b9bf0",
+        "filename": "sepolicy/qti/vendor/hal_audio_default.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 32253
+      },
+      "writtenOn": "2026-12-29T20:51:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "021f47e9_c5760349",
+      "revId": "4b76588055e1316d1bef1c681ef4eab0724289b0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11130512_8bb34c4c",
@@ -77,6 +119,30 @@
       "writtenOn": "2026-12-28T16:50:31Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "4b76588055e1316d1bef1c681ef4eab0724289b0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50bdd6d_9a606273",
+        "filename": "sepolicy/qti/vendor/hal_audio_default.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 32253
+      },
+      "writtenOn": "2026-12-29T20:51:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "11130512_8bb34c4c",
       "range": {
         "startLine": 18,
         "startChar": 0,
