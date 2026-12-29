@@ -71,6 +71,30 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1506af96_5752c354",
+        "filename": "sepolicy/qti/vendor/hal_audio_default.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 32253
+      },
+      "writtenOn": "2026-12-29T20:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec5038f_c43a5240",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "4b76588055e1316d1bef1c681ef4eab0724289b0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "021f47e9_c5760349",
