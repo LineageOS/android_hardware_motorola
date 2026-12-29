@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libmot_chi_desktop_helper",
+    vendor: true,
+    srcs: [
+        "libmot_chi_desktop_helper.cpp",
+        "libcompiler_rt_builtins.c",
+    ],
+    cflags: [
+        "-Wno-incompatible-pointer-types",
+        "-Wno-unused-parameter",
+        "-Wno-visibility",
+    ],
+    shared_libs: [
+        "libc++",
+        "libui",
+        "libutils",
+    ],
+    sanitize: {
+        never: true,
+    },
+}
