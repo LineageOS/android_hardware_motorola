@@ -16,6 +16,24 @@
       "message": "Should be defined in common qcom sepolicy",
       "revId": "c42a46a181d0942dd0b9c1e6efdc34c9bbd3c752",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9b5d0e_a1d0565a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19979
+      },
+      "writtenOn": "2026-12-31T00:52:02Z",
+      "side": 1,
+      "message": "I just staged those, will push in a few",
+      "parentUuid": "43bd231c_4c35121f",
+      "revId": "c42a46a181d0942dd0b9c1e6efdc34c9bbd3c752",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
