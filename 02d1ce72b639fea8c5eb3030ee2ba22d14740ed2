@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf1296f_98d0fa3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19252
+      },
+      "writtenOn": "2027-01-01T20:33:59Z",
+      "side": 1,
+      "message": "optional. Do we want to merge this, or just abandon it on here and refer to it if any face unlock issues happen on other arcsoft face unlock setups?",
+      "revId": "02d1ce72b639fea8c5eb3030ee2ba22d14740ed2",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
