@@ -16,6 +16,23 @@
       "message": "This is not motorola specific",
       "revId": "fd263f63eff3d260b4c9dcea1aa6cff15305d5a2",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1046e371_bcd2e5f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2027-01-01T22:14:05Z",
+      "side": 1,
+      "message": "https://github.com/LineageOS/android_device_qcom_sepolicy_vndr/commit/160d70ac58b0138b32165952c733162c7ea88762 should be picked to older branches if you really need it",
+      "revId": "fd263f63eff3d260b4c9dcea1aa6cff15305d5a2",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
